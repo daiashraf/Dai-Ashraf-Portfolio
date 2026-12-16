@@ -724,9 +724,9 @@ body > [data-view] { overflow: hidden; }
 
 /* marquee tape between hero and about */
 .nb-marquee { position: relative; background: var(--nb-coral); border-block: 2px solid var(--ink); transform: rotate(-1.2deg); margin: 8px -12px 0; overflow: hidden; box-shadow: 0 6px 0 var(--nb-navy); z-index: 3; }
-.nb-marquee + .nb-marquee { background: var(--nb-yellow); transform: rotate(1.4deg); margin-top: 8px; z-index: 2; box-shadow: none; }
-.mq-track { display: flex; width: max-content; animation: mq 95s linear infinite; will-change: transform; }
-.nb-marquee + .nb-marquee .mq-track { animation-direction: reverse; animation-duration: 120s; }
+.nb-marquee + .nb-marquee { background: var(--nb-yellow); transform: rotate(1.4deg); margin-top: 16px; z-index: 2; box-shadow: none; }
+.mq-track { display: flex; width: max-content; animation: mq 70s linear infinite; will-change: transform; }
+.nb-marquee + .nb-marquee .mq-track { animation-direction: reverse; animation-duration: 85s; }
 .mq-track span { font: 700 1rem var(--pixel); letter-spacing: .08em; text-transform: uppercase; color: #fff; padding: 10px 0; white-space: nowrap; }
 .nb-marquee + .nb-marquee .mq-track span { color: var(--ink); }
 .mq-track b { color: var(--nb-yellow); padding: 0 18px; }
@@ -824,8 +824,6 @@ body::before { background-image:
 .nb-work { background-image: none !important; background-color: #fdf8ec !important; padding-top: 72px; padding-bottom: 80px; }
 .nb-hero { padding-block: 72px 84px; }
 .dd.blob { opacity: .55; }
-.nb-marquee { transform: none; margin: 0; box-shadow: none; border-block-width: 1.5px; }
-.mq-track span { font-size: .85rem; padding: 8px 0; }
 .nb-card, .lv, .lv-pair .lv, .lv-trio .lv, .lv-trio .lv:nth-child(2), .lv-trio .lv:nth-child(odd), .lv-pair .lv:first-child, .lv-pair .lv:last-child, .lv.mini .lv-img, .nb-world, .nb-world.w2 { transform: none !important; }
 .lv:hover { transform: translate(-3px, -3px) !important; }
 .lv-tape { display: none; }
@@ -833,6 +831,29 @@ body::before { background-image:
 .lv-pair { gap: 32px; }
 .nb-world.w2 { margin-top: 90px !important; }
 .nb-sticker.st1 { transform: rotate(-4deg); }
+
+/* v8: full-width desktop + side icons */
+.nb-deco { display: none; }
+@media (min-width: 900px) {
+  body { padding-block: 0 !important; }
+  body > [data-view], body > footer#contact { max-width: none !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+  :root { --side: max(clamp(20px, 5.5vw, 88px), calc((100vw - 1320px) / 2)); }
+  #home .topnav, #home .nb-hero, #home .nb-work, #home .nb-about, body > footer#contact.gut, body > footer#contact .gut { padding-left: var(--side) !important; padding-right: var(--side) !important; }
+  .wrap { max-width: 1320px; }
+  .nb-work, .nb-about, .nb-hero { position: relative; }
+  .nb-hero > *:not(.nb-deco):not(.dd) { position: relative; z-index: 1; }
+}
+@media (min-width: 1200px) {
+  .nb-deco { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .nb-deco .ic { position: absolute; width: 32px; height: 32px; transform: rotate(var(--r)); animation: bob 6s ease-in-out var(--dl) infinite; filter: drop-shadow(2px 2px 0 rgba(19,34,42,.18)); }
+  .nb-deco .ic svg { width: 100%; height: 100%; display: block; }
+  .nb-deco .ic.l { left: calc(var(--side) / 2 - 16px); }
+  .nb-deco .ic.r { right: calc(var(--side) / 2 - 16px); }
+  .nb-deco .ic:nth-child(3n) { width: 26px; height: 26px; }
+}
+@media (min-width: 1200px) and (max-width: 1499px) { .nb-deco .ic { width: 24px; height: 24px; } .nb-deco .ic:nth-child(3n) { width: 20px; height: 20px; } }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@media (prefers-reduced-motion: reduce) { .nb-deco .ic { animation: none; } }
 </style>
 
 <div class="intro" id="intro" aria-hidden="true">
@@ -875,6 +896,7 @@ body::before { background-image:
   </header>
 
   <section class="nb-hero gut">
+    <div class="nb-deco" aria-hidden="true"><span class="ic l" style="top:22%;--r:-10deg;--dl:0s"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#e8603f" stroke="#13222a" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="ic r" style="top:12%;--r:12deg;--dl:1.2s"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.8l-5.8 3.5 1.6-6.6-5.2-4.4 6.8-.5z" fill="#f4c542" stroke="#13222a" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="ic l" style="top:62%;--r:8deg;--dl:2.1s"><svg viewBox="0 0 24 24"><path d="M6.5 8h11a4 4 0 0 1 3.9 4.8l-.8 3.6a2.4 2.4 0 0 1-4 1.2L14.5 16h-5l-2.1 1.6a2.4 2.4 0 0 1-4-1.2l-.8-3.6A4 4 0 0 1 6.5 8z" fill="#17a99d" stroke="#13222a" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 11v3M6 12.5h3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="11.5" r="1" fill="#fff"/><circle cx="17.6" cy="13.6" r="1" fill="#fff"/></svg></span><span class="ic r" style="top:58%;--r:-6deg;--dl:0.6s"><svg viewBox="0 0 24 24"><path d="M5 3l13 7-5.6 1.6L10 17z" fill="#fff" stroke="#13222a" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="ic l" style="top:88%;--r:0deg;--dl:1.6s"><svg viewBox="0 0 24 24"><path d="M12 3c.6 4.8 2.2 6.4 7 7-4.8.6-6.4 2.2-7 7-.6-4.8-2.2-6.4-7-7 4.8-.6 6.4-2.2 7-7z" fill="#e8603f" stroke="#13222a" stroke-width="1.4" stroke-linejoin="round"/></svg></span><span class="ic r" style="top:86%;--r:10deg;--dl:2.6s"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#f4c542" stroke="#13222a" stroke-width="1.6"/><circle cx="9.3" cy="10.5" r="1.1" fill="#13222a"/><circle cx="14.7" cy="10.5" r="1.1" fill="#13222a"/><path d="M8.8 14q3.2 2.6 6.4 0" fill="none" stroke="#13222a" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
     <span class="dd blob" aria-hidden="true"></span>
     <div class="nb-h-l">
       <span class="nb-ready" style="--d:0"><i></i>Player 01 · ready</span>
@@ -908,9 +930,11 @@ body::before { background-image:
   </section>
 
   <div class="nb-marquee" aria-hidden="true"><div class="mq-track"><span>Product design<b>✦</b></span><span>UX/UI<b>✦</b></span><span>User research<b>✦</b></span><span>Prototyping<b>✦</b></span><span>Game art<b>✦</b></span><span>Journey maps<b>✦</b></span><span>Figma<b>✦</b></span><span>Usability<b>✦</b></span><span>Product design<b>✦</b></span><span>UX/UI<b>✦</b></span><span>User research<b>✦</b></span><span>Prototyping<b>✦</b></span><span>Game art<b>✦</b></span><span>Journey maps<b>✦</b></span><span>Figma<b>✦</b></span><span>Usability<b>✦</b></span><span>Product design<b>✦</b></span><span>UX/UI<b>✦</b></span><span>User research<b>✦</b></span><span>Prototyping<b>✦</b></span><span>Game art<b>✦</b></span><span>Journey maps<b>✦</b></span><span>Figma<b>✦</b></span><span>Usability<b>✦</b></span><span>Product design<b>✦</b></span><span>UX/UI<b>✦</b></span><span>User research<b>✦</b></span><span>Prototyping<b>✦</b></span><span>Game art<b>✦</b></span><span>Journey maps<b>✦</b></span><span>Figma<b>✦</b></span><span>Usability<b>✦</b></span></div></div>
+  <div class="nb-marquee" aria-hidden="true"><div class="mq-track"><span>Questbook<b>✦</b></span><span>Artist's Way<b>✦</b></span><span>Richard III<b>✦</b></span><span>Dashboards<b>✦</b></span><span>Mentle<b>✦</b></span><span>Food Export Council<b>✦</b></span><span>Questbook<b>✦</b></span><span>Artist's Way<b>✦</b></span><span>Richard III<b>✦</b></span><span>Dashboards<b>✦</b></span><span>Mentle<b>✦</b></span><span>Food Export Council<b>✦</b></span><span>Questbook<b>✦</b></span><span>Artist's Way<b>✦</b></span><span>Richard III<b>✦</b></span><span>Dashboards<b>✦</b></span><span>Mentle<b>✦</b></span><span>Food Export Council<b>✦</b></span><span>Questbook<b>✦</b></span><span>Artist's Way<b>✦</b></span><span>Richard III<b>✦</b></span><span>Dashboards<b>✦</b></span><span>Mentle<b>✦</b></span><span>Food Export Council<b>✦</b></span></div></div>
 
 
   <section class="nb-work gut" id="work">
+    <div class="nb-deco" aria-hidden="true"><span class="ic l" style="top:6%;--r:10deg;--dl:0s"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.8l-5.8 3.5 1.6-6.6-5.2-4.4 6.8-.5z" fill="#f4c542" stroke="#13222a" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="ic r" style="top:9%;--r:-12deg;--dl:1.4s"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L16 4.6a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z" fill="#b9a6f0" stroke="#13222a" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 6l3.5 3.5" stroke="#13222a" stroke-width="1.6"/></svg></span><span class="ic l" style="top:22%;--r:-8deg;--dl:2.2s"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="#fff" stroke="#13222a" stroke-width="1.6"/><rect x="9" y="5.5" width="6" height="9" rx="1" fill="#17a99d"/><circle cx="12" cy="18" r="1" fill="#13222a"/></svg></span><span class="ic r" style="top:27%;--r:0deg;--dl:0.8s"><svg viewBox="0 0 24 24"><path d="M12 3c.6 4.8 2.2 6.4 7 7-4.8.6-6.4 2.2-7 7-.6-4.8-2.2-6.4-7-7 4.8-.6 6.4-2.2 7-7z" fill="#e8603f" stroke="#13222a" stroke-width="1.4" stroke-linejoin="round"/></svg></span><span class="ic l" style="top:40%;--r:6deg;--dl:1.8s"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#e8603f" stroke="#13222a" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="ic r" style="top:45%;--r:-10deg;--dl:0.4s"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#f4c542" stroke="#13222a" stroke-width="1.6"/><path d="M12 8v8M10 10h3.2a1.4 1.4 0 0 1 0 2.8h-2.4a1.4 1.4 0 0 0 0 2.8H14" fill="none" stroke="#13222a" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="ic l" style="top:58%;--r:-4deg;--dl:2.6s"><svg viewBox="0 0 24 24"><path d="M5 3l13 7-5.6 1.6L10 17z" fill="#fff" stroke="#13222a" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="ic r" style="top:63%;--r:8deg;--dl:1.1s"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#f4c542" stroke="#13222a" stroke-width="1.6"/><circle cx="9.3" cy="10.5" r="1.1" fill="#13222a"/><circle cx="14.7" cy="10.5" r="1.1" fill="#13222a"/><path d="M8.8 14q3.2 2.6 6.4 0" fill="none" stroke="#13222a" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="ic l" style="top:76%;--r:6deg;--dl:0.3s"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-1.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="#cfeee6" stroke="#13222a" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.8 20h4.4" stroke="#13222a" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="ic r" style="top:80%;--r:-8deg;--dl:2s"><svg viewBox="0 0 24 24"><path d="M6.5 8h11a4 4 0 0 1 3.9 4.8l-.8 3.6a2.4 2.4 0 0 1-4 1.2L14.5 16h-5l-2.1 1.6a2.4 2.4 0 0 1-4-1.2l-.8-3.6A4 4 0 0 1 6.5 8z" fill="#17a99d" stroke="#13222a" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 11v3M6 12.5h3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="11.5" r="1" fill="#fff"/><circle cx="17.6" cy="13.6" r="1" fill="#fff"/></svg></span><span class="ic l" style="top:93%;--r:0deg;--dl:1.5s"><svg viewBox="0 0 24 24"><path d="M12 3c.6 4.8 2.2 6.4 7 7-4.8.6-6.4 2.2-7 7-.6-4.8-2.2-6.4-7-7 4.8-.6 6.4-2.2 7-7z" fill="#e8603f" stroke="#13222a" stroke-width="1.4" stroke-linejoin="round"/></svg></span><span class="ic r" style="top:95%;--r:14deg;--dl:2.8s"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.8l-5.8 3.5 1.6-6.6-5.2-4.4 6.8-.5z" fill="#f4c542" stroke="#13222a" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
     <span class="nb-scrawl">pick a level!</span>
     <h2 class="nb-h">Selected work</h2>
     <p class="nb-lead">Apps first, then the research and web work behind them.</p>
@@ -974,6 +998,7 @@ body::before { background-image:
   </section>
 
   <section class="nb-about gut" id="about">
+    <div class="nb-deco" aria-hidden="true"><span class="ic l" style="top:18%;--r:-8deg;--dl:0.5s"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-1.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="#cfeee6" stroke="#13222a" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.8 20h4.4" stroke="#13222a" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="ic r" style="top:20%;--r:10deg;--dl:1.7s"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#e8603f" stroke="#13222a" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="ic l" style="top:70%;--r:8deg;--dl:2.4s"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L16 4.6a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z" fill="#b9a6f0" stroke="#13222a" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 6l3.5 3.5" stroke="#13222a" stroke-width="1.6"/></svg></span><span class="ic r" style="top:72%;--r:-12deg;--dl:1s"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.8l-5.8 3.5 1.6-6.6-5.2-4.4 6.8-.5z" fill="#f4c542" stroke="#13222a" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
     <div class="nb-ab">
       <div class="nb-ab-txt">
         <span class="nb-scrawl">who's playing?</span>
