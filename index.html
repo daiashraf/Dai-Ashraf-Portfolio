@@ -854,6 +854,16 @@ body::before { background-image:
 @media (min-width: 1200px) and (max-width: 1499px) { .nb-deco .ic { width: 24px; height: 24px; } .nb-deco .ic:nth-child(3n) { width: 20px; height: 20px; } }
 @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @media (prefers-reduced-motion: reduce) { .nb-deco .ic { animation: none; } }
+
+/* v9: about polaroids, uncropped + hover */
+.nb-pol img { aspect-ratio: auto !important; height: auto; object-fit: contain; }
+.nb-pol.a img { object-position: center; }
+.nb-pols { min-height: 500px; }
+.nb-pol.b { top: 190px; }
+.nb-about { padding-bottom: 64px; }
+.nb-pol { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; cursor: default; }
+.nb-pol:hover { transform: rotate(0deg) translateY(-10px) scale(1.04); z-index: 5; box-shadow: 0 28px 46px rgba(28,42,74,.26); }
+@media (max-width: 900px) { .nb-pols { min-height: 0; } .nb-pol.b { top: 26px; } .nb-about { padding-bottom: 64px; } }
 </style>
 
 <div class="intro" id="intro" aria-hidden="true">
