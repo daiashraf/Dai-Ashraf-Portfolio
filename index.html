@@ -864,6 +864,17 @@ body::before { background-image:
 .nb-pol { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; cursor: default; }
 .nb-pol:hover { transform: rotate(0deg) translateY(-10px) scale(1.04); z-index: 5; box-shadow: 0 28px 46px rgba(28,42,74,.26); }
 @media (max-width: 900px) { .nb-pols { min-height: 0; } .nb-pol.b { top: 26px; } .nb-about { padding-bottom: 64px; } }
+
+/* v10: cv download, aligned level buttons */
+.cvact { display: flex; align-items: center; gap: 10px; }
+.cvdl { display: inline-flex; align-items: center; gap: 7px; background: var(--nb-coral); color: #fff; font: 700 .85rem var(--body); padding: 8px 14px; border-radius: 999px; border: 2px solid var(--ink); text-decoration: none; box-shadow: 3px 3px 0 var(--ink); }
+.cvdl svg { width: 16px; height: 16px; }
+.cvdl:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.lv.mini { display: flex; flex-direction: column; }
+.lv.mini .lv-body { flex: 1; grid-template-rows: auto 1fr; }
+.lv.mini .lv-txt { display: flex; flex-direction: column; height: 100%; }
+.lv.mini .lv-go { margin-top: auto; align-self: flex-start; }
+.lv.mini .lv-txt p { margin-bottom: 14px; }
 </style>
 
 <div class="intro" id="intro" aria-hidden="true">
@@ -900,7 +911,7 @@ body::before { background-image:
     </nav>
     <div class="tn-r">
       <a class="tn-btn" href="https://linkedin.com/in/dai-ashraf" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="tn-btn" href="cv.pdf" target="_blank" rel="noopener">My CV</a>
+      <a class="tn-btn" href="#cv" data-cv>My CV</a>
       <a class="tn-btn solid" href="#contact">Say hi</a>
     </div>
   </header>
@@ -1754,7 +1765,7 @@ body::before { background-image:
     <div class="row">
       <span class="email"><span id="email">dai.ashraf221@gmail.com</span><button class="copy" id="copy-email" type="button">Copy</button></span>
       <a href="https://linkedin.com/in/dai-ashraf" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="cv.pdf" target="_blank" rel="noopener">My CV</a>
+      <a href="#cv" data-cv>My CV</a>
       <span>+20 010 919 71259</span>
     </div>
   </div>
@@ -1944,13 +1955,14 @@ body::before { background-image:
 </script>
 <div class="cvmodal" id="cvmodal" hidden role="dialog" aria-modal="true" aria-label="My CV">
   <div class="cvbox">
-    <div class="cvbar"><b>Dai Ashraf · CV</b><button type="button" id="cvclose" aria-label="Close CV">✕</button></div>
-    <div class="cvscroll"><img src="img/cv-1.jpg" alt="Dai Ashraf's CV: product designer (UX/UI)" loading="lazy"></div>
+    <div class="cvbar"><b>Dai Ashraf · CV</b><div class="cvact"><a class="cvdl" href="cv.pdf" download="Dai_Ashraf_UX_UI_CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</a><button type="button" id="cvclose" aria-label="Close CV">✕</button></div></div>
+    <div class="cvscroll"><img src="img/cv-1.jpg" alt="Dai Ashraf's CV: UX/UI and product designer for apps and games"></div>
   </div>
 </div>
 <script>
 (function () {
   var m = document.getElementById('cvmodal'), close = document.getElementById('cvclose');
+  if (/claude/i.test(location.hostname)) { var dl = m.querySelector('.cvdl'); if (dl) dl.remove(); }
   function open(e) { e.preventDefault(); e.stopImmediatePropagation(); m.hidden = false; close.focus(); }
   function shut() { m.hidden = true; }
   document.addEventListener('click', function (e) { var a = e.target.closest('[data-cv]'); if (a) open(e); }, true);
@@ -1963,7 +1975,7 @@ body::before { background-image:
 (function () {
   var views = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
   var ids = views.map(function (v) { return v.id; });
-  var current = null, homeY = 0;
+  var current = null, homeY = 0, homeEl = null;
   try { history.scrollRestoration = 'manual'; } catch (err) {}
   function show(id, scroll) {
     if (id === 'contact') { show('home', false); document.getElementById('contact').scrollIntoView(); return; }
@@ -1976,7 +1988,10 @@ body::before { background-image:
     document.querySelectorAll('.bar nav a').forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    if (back && scroll !== false) { window.scrollTo(0, homeY); requestAnimationFrame(function () { window.scrollTo(0, homeY); }); }
+    if (back && scroll !== false) {
+      var go = function () { if (homeEl && homeEl.isConnected) { var r = homeEl.getBoundingClientRect(); window.scrollTo(0, Math.max(0, window.scrollY + r.top - 24)); } else window.scrollTo(0, homeY); };
+      go(); requestAnimationFrame(go);
+    }
     else if (scroll !== false) window.scrollTo(0, 0);
     var dv = document.getElementById('dv');
     if (dv && dv.startTour) { if (id === 'hub') dv.startTour(); else dv.stopTour(); }
@@ -1987,6 +2002,7 @@ body::before { background-image:
     if (!a) return;
     e.preventDefault();
     var id = a.getAttribute('href').slice(1);
+    if (current === 'home' && id !== 'home' && a.closest('#home')) homeEl = a.closest('.lv, .nb-snaps, section') || a;
     try { if (location.hash !== '#' + id) history.pushState(null, '', '#' + id); } catch (err) {}
     show(id);
   });
