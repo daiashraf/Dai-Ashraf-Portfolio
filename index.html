@@ -881,7 +881,7 @@ body::before { background-image:
   var seen = false; try { seen = sessionStorage.getItem('dai-intro') === '1'; sessionStorage.setItem('dai-intro', '1'); } catch (e) {}
   if (reduce || seen || (h && h !== 'home')) { el.classList.add('gone'); return; }
   document.documentElement.classList.add('intro-run');
-  function done() { el.classList.add('gone'); }
+  function done() { el.classList.add('gone'); setTimeout(function () { document.documentElement.classList.remove('intro-run', 'skipped'); }, 1800); }
   el.addEventListener('animationend', function (e) { if (e.target === el) done(); });
   function skip() { if (el.classList.contains('skip')) return; el.classList.add('skip'); document.documentElement.classList.add('skipped'); }
   el.addEventListener('click', skip);
@@ -1963,15 +1963,21 @@ body::before { background-image:
 (function () {
   var views = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
   var ids = views.map(function (v) { return v.id; });
+  var current = null, homeY = 0;
+  try { history.scrollRestoration = 'manual'; } catch (err) {}
   function show(id, scroll) {
     if (id === 'contact') { show('home', false); document.getElementById('contact').scrollIntoView(); return; }
     if (id === 'about' || id === 'work') { show('home', false); document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); return; }
     if (ids.indexOf(id) === -1) id = 'home';
+    var back = id === 'home' && current && current !== 'home';
+    if (current === 'home' && id !== 'home') { homeY = window.scrollY; document.documentElement.classList.remove('intro-run', 'skipped'); }
     views.forEach(function (v) { v.hidden = v.id !== id; });
+    current = id;
     document.querySelectorAll('.bar nav a').forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    if (scroll !== false) window.scrollTo(0, 0);
+    if (back && scroll !== false) { window.scrollTo(0, homeY); requestAnimationFrame(function () { window.scrollTo(0, homeY); }); }
+    else if (scroll !== false) window.scrollTo(0, 0);
     var dv = document.getElementById('dv');
     if (dv && dv.startTour) { if (id === 'hub') dv.startTour(); else dv.stopTour(); }
     if (id === 'questbook') setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 50);
@@ -1981,9 +1987,10 @@ body::before { background-image:
     if (!a) return;
     e.preventDefault();
     var id = a.getAttribute('href').slice(1);
-    try { history.replaceState(null, '', '#' + id); } catch (err) {}
+    try { if (location.hash !== '#' + id) history.pushState(null, '', '#' + id); } catch (err) {}
     show(id);
   });
+  window.addEventListener('popstate', function () { show((location.hash || '#home').slice(1)); });
   show((location.hash || '#home').slice(1), false);
 
   var btn = document.getElementById('copy-email');
